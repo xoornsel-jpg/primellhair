@@ -83,6 +83,28 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .hero .meta b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:36px}.arch{height:auto;order:-1}.arch div{aspect-ratio:3/4.4}.arch div:last-child{margin-top:40px}.hero .meta{gap:20px}}
 
+
+/* trust strip */
+.trust{border-block:1px solid var(--line);background:var(--paper)}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+.trust div{padding:30px 10px}.trust div+div{border-left:1px solid var(--line)}
+.trust b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.1;color:var(--ink)}
+.trust span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(odd){border-left:0}.trust div:nth-child(n+3){border-top:1px solid var(--line)}.trust div:last-child{grid-column:1/-1}}
+/* worries */
+.wor h2{margin-bottom:clamp(36px,5vw,60px)}
+.wor .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wor .cards div{background:var(--paper);border-radius:18px;padding:30px 26px}
+.wor .cards b{display:block;font-family:"Noto Serif KR",serif;font-weight:400;font-size:18px;line-height:1.5;margin-bottom:12px}
+.wor .cards p{font-size:14px;color:var(--mute);margin:0}
+.wor .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:var(--acc);line-height:1}
+@media(max-width:960px){.wor .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wor .cards{grid-template-columns:1fr}}
+/* final cta */
+.fin{background:var(--paper);text-align:center}
+.fin h2{margin-bottom:18px}.fin p{color:var(--mute);margin-bottom:36px}
+.fin .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
 /* about */
 .about .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
 .about h2{font-size:clamp(32px,4.6vw,58px)}
@@ -223,13 +245,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
    <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
    <a class="btn l" href="#styles">스타일 보기</a>
   </div>
-  <div class="meta"><span><b>4.99</b>네이버 별점</span><span><b>1:1</b>예약제 살롱</span><span><b>3분</b>미금역 4번 출구</span></div>
  </div>
  <div class="arch">
   <div><video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="프리멜헤어 다크브라운 레이어드 시술 후 영상"></video></div>
   <div><video src="img/hero2.mp4" poster="img/hero2-poster.jpg" autoplay muted loop playsinline aria-label="프리멜헤어 루즈컬펌 시술 후 영상"></video></div>
  </div>
 </header>
+
+<div class="trust"><div class="wrap">
+ <div><b>4.99</b><span>네이버 별점</span></div>
+ <div><b>390+</b><span>방문자 리뷰</span></div>
+ <div><b>1:1</b><span>예약제 상담</span></div>
+ <div><b>3분</b><span>미금역 4번 출구</span></div>
+ <div><b>Free</b><span>지하 B2·B3 무료주차</span></div>
+</div></div>
+
+<section class="sec wor"><div class="wrap">
+ <span class="ey">Your concerns</span>
+ <h2 class="rv">이런 고민, 있으셨죠?</h2>
+ <div class="cards">
+  <div class="rv"><span class="q">01</span><b>펌이 한 달도 안 돼서 풀려요</b><p>모질과 손상 정도를 먼저 보고, 오래 유지되는 약과 롯드를 고릅니다.</p></div>
+  <div class="rv"><span class="q">02</span><b>집에서 말리면 모양이 안 나와요</b><p>드라이 없이 말리기만 해도 모양이 사는 커트 라인을 잡아 드립니다.</p></div>
+  <div class="rv"><span class="q">03</span><b>상한 머리라 시술이 걱정돼요</b><p>손상된 부분은 따로 보호하고, 필요하면 클리닉을 함께 권해 드립니다.</p></div>
+  <div class="rv"><span class="q">04</span><b>어떤 머리가 어울릴지 모르겠어요</b><p>얼굴형·두상·평소 스타일을 듣고 어울리는 길이와 컬을 함께 정합니다.</p></div>
+ </div>
+</div></section>
+
 
 
 <section class="sec about" id="about"><div class="wrap">
@@ -325,6 +366,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <section class="sec faq"><div class="wrap grid">
  <div class="rv"><span class="ey">FAQ</span><h2>자주 묻는 질문</h2></div>
  <div class="rv" id="faqs"></div>
+</div></section>
+
+<section class="sec fin"><div class="wrap rv">
+ <span class="ey">Reservation</span>
+ <h2>첫 번째 아름다움을 시작해 보세요</h2>
+ <p>네이버 예약으로 첫 방문 최대 50% 쿠폰을 받을 수 있어요. 궁금한 점은 전화로 편하게 물어보세요.</p>
+ <div class="cta">
+  <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
+  <a class="btn l" href="tel:0507-1329-5380">전화 걸기 0507-1329-5380</a>
+ </div>
 </div></section>
 
 <footer><div class="wrap">
