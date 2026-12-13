@@ -336,6 +336,21 @@ nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 @media(prefers-reduced-motion:reduce){.intro{display:none}.hero h1 .ln>span,.arch div,.arch video,.hero .ey,.hero p,.hero .cta{transform:none!important;opacity:1!important;clip-path:none!important}.js .card .ph,.js .col figure{clip-path:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+/* section rhythm: white / beige / mocha / dark */
+:root{--white:#fbf9f6;--taupe:#d8c7b4}
+.trust{background:var(--dark);border-block:0}
+.trust b{color:#f3ece4}.trust span{color:#b3a497}
+.trust div+div{border-left-color:rgba(239,232,223,.14)}
+@media(max-width:760px){.trust div:nth-child(n+3){border-top-color:rgba(239,232,223,.14)}}
+.wor{background:var(--white)}.wor .cards div{background:var(--bg)}
+.sty{background:var(--white)}
+.sig{border-top-color:#e6ddd2}.sig a{border-bottom-color:#e6ddd2}
+.proc{background:var(--mocha);color:#f1e9e0}
+.proc .ey,.steps em{color:#d9bfa6}.proc h2{color:#f7f1ea}
+.steps span{color:#cdbfb2}.steps div+div{border-left-color:rgba(241,233,224,.18)}
+.vis{background:var(--white)}
+.fin{background:var(--taupe)}
+.fin p{color:#5a4638}.fin .ey{color:#7a5f4c}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
