@@ -32,7 +32,7 @@
 {"@type":"Question","name":"다른 미용실에서 망친 펌이나 염색도 고칠 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 프리멜헤어에는 파마가 잘 안 먹던 머리나 얼룩진 염색을 바로잡으러 오시는 손님이 많습니다. 상태를 먼저 진단한 뒤 방법과 가격을 안내합니다."}},
 {"@type":"Question","name":"주차가 되나요?","acceptedAnswer":{"@type":"Answer","text":"웰파크빌딩 지하 B2·B3층에 무료로 주차할 수 있습니다."}},
 {"@type":"Question","name":"영업시간과 휴무일은?","acceptedAnswer":{"@type":"Answer","text":"화요일부터 일요일까지 10:30~20:30, 월요일 휴무이며 예약 우선으로 운영합니다."}},
-{"@type":"Question","name":"남자 머리도 하나요?","acceptedAnswer":{"@type":"Answer","text":"남성 디자인컷, 쉐도우·가르마펌, 다운펌을 합니다."}},
+{"@type":"Question","name":"남자 머리도 하나요?","acceptedAnswer":{"@type":"Answer","text":"네, 여성·남성 모두 시술합니다. 남자 커트부터 다운펌, 쉐도우·가르마펌, 볼륨펌까지 남성 스타일 전반을 디자인해요. 메뉴와 가격은 네이버 예약에서 확인하실 수 있어요."}},
 {"@type":"Question","name":"첫 방문 할인이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네이버 예약으로 첫 방문 시 최대 50% 쿠폰을 받을 수 있습니다."}}]}
 </script>
 <style>
@@ -200,6 +200,8 @@ dd{margin:2px 0 0;word-break:keep-all;font-size:15px}
 .vis .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .vis figure{margin:0;overflow:hidden}
 .vis figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.vis .map{border-radius:18px;background:#e2d8cc;position:relative}.vis .map iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:18px;filter:grayscale(.55) sepia(.18) contrast(.95)}.vis .map figcaption{position:absolute;left:16px;bottom:16px;background:var(--paper);color:var(--ink);font-size:13px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(59,47,39,.12)}
+@media(max-width:860px){.vis .map iframe{aspect-ratio:1/1}}
 @media(max-width:860px){.vis .grid{grid-template-columns:1fr}.vis figure img{aspect-ratio:4/3}}
 @media(max-width:420px){dl{grid-template-columns:1fr}}
 
@@ -272,6 +274,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .float-img{position:fixed;left:0;top:0;z-index:60;width:260px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .35s,transform .5s cubic-bezier(.19,1,.22,1)}
 .float-img.on{opacity:1;transform:scale(1)}.float-img img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 @media(hover:none),(max-width:860px){.float-img{display:none}.sig a{grid-template-columns:44px 1fr}.sig .e{display:none}}
+@media(max-width:520px){.sig .t{font-size:21px;word-break:keep-all}.sig a{padding:20px 0;gap:12px}}
 .prog{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:30;width:0}
 
 
@@ -479,9 +482,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
   <div class="cta">
    <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버 예약 <span class="arw">→</span></a>
    <a class="btn l" href="https://m.place.naver.com/hairshop/2068662780">네이버 지도</a>
+   <a class="btn l" href="https://map.kakao.com/link/search/%EB%AF%B8%EA%B8%88%EC%9D%BC%EB%A1%9C90%EB%B2%88%EA%B8%B8%2032">카카오맵</a>
   </div>
  </div>
- <figure class="rv"><img src="img/n6.jpg" alt="프리멜헤어 긴머리 레이어드 S컬 스타일" loading="lazy"></figure>
+ <figure class="rv map"><iframe title="프리멜헤어 미금역점 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EB%AF%B8%EA%B8%88%EC%9D%BC%EB%A1%9C90%EB%B2%88%EA%B8%B8%2032&amp;z=17&amp;hl=ko&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><figcaption>웰파크빌딩 2층 · 미금역 4번 출구 200m</figcaption></figure>
 </div></section>
 
 <section class="sec faq"><div class="wrap grid">
@@ -535,7 +539,7 @@ const faq=[
  ["다른 미용실에서 망친 펌이나 염색도 고칠 수 있나요?","네. 프리멜헤어에는 파마가 잘 안 먹던 머리나 얼룩진 염색을 바로잡으러 오시는 손님이 많습니다. 상태를 먼저 진단한 뒤 방법과 가격을 안내합니다."],
  ["주차가 되나요?","웰파크빌딩 지하 B2·B3층에 무료로 주차할 수 있습니다."],
  ["영업시간과 휴무일은?","화요일부터 일요일까지 10:30~20:30, 월요일은 쉽니다. 예약 우선으로 운영합니다."],
- ["남자 머리도 하나요?","남성 디자인컷, 쉐도우·가르마펌, 다운펌을 합니다."],
+ ["남자 머리도 하나요?","네, 여성·남성 모두 시술합니다. 남자 커트부터 다운펌, 쉐도우·가르마펌, 볼륨펌까지 남성 스타일 전반을 디자인해요. 메뉴와 가격은 네이버 예약에서 확인하실 수 있어요."],
  ["첫 방문 할인이 있나요?","네이버 예약으로 첫 방문 시 최대 50% 쿠폰을 받을 수 있습니다."]
 ];
 $('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
