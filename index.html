@@ -95,9 +95,9 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .wor h2{margin-bottom:clamp(36px,5vw,60px)}
 .wor .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .wor .cards div{background:var(--paper);border-radius:18px;padding:30px 26px}
-.wor .cards b{display:block;font-family:"Noto Serif KR",serif;font-weight:400;font-size:18px;line-height:1.5;margin-bottom:12px}
+.wor .cards b{display:block;font-family:"Noto Serif KR",serif;font-weight:400;font-size:18px;line-height:1.5;margin-bottom:12px;word-break:keep-all}
 .wor .cards p{font-size:14px;color:var(--mute);margin:0}
-.wor .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:var(--acc);line-height:1}
+.wor .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:var(--acc);line-height:1;display:block;margin-bottom:26px}
 @media(max-width:960px){.wor .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wor .cards{grid-template-columns:1fr}}
 /* final cta */
@@ -176,8 +176,8 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .stars{font-family:"Cormorant Garamond",serif;font-size:clamp(72px,10vw,140px);line-height:.9;color:#fff}
 .stars small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:#958d84;margin-top:14px;line-height:1.6}
 .qs{position:relative;margin-top:56px;min-height:9.5em}
-.q{font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(21px,2.4vw,30px);line-height:1.55;margin:0;transition:opacity .7s}
-.js .q{position:absolute;inset:0 0 auto;opacity:0}.js .q.on{opacity:1}
+.qs .q{font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(21px,2.4vw,30px);line-height:1.55;margin:0;transition:opacity .7s}
+.js .qs .q{position:absolute;inset:0 0 auto;opacity:0}.js .qs .q.on{opacity:1}
 .dots{display:flex;gap:10px;margin-top:24px}
 .dots button{width:28px;height:2px;padding:0;border:0;background:#4a4540;cursor:pointer}
 .dots button.on{background:#fff}
@@ -543,7 +543,7 @@ const faq=[
  ["첫 방문 할인이 있나요?","네이버 예약으로 첫 방문 시 최대 50% 쿠폰을 받을 수 있습니다."]
 ];
 $('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-const qs=[...document.querySelectorAll('.q')];let qi=0,timer;
+const qs=[...document.querySelectorAll('.qs .q')];let qi=0,timer;
 $('dots').innerHTML=qs.map((_,i)=>`<button type="button" aria-label="리뷰 ${i+1}" class="${i?'':'on'}"></button>`).join('');
 const dots=[...$('dots').children];
 const show=i=>{qs[qi].classList.remove('on');dots[qi].classList.remove('on');qi=(i+qs.length)%qs.length;qs[qi].classList.add('on');dots[qi].classList.add('on')};
