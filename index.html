@@ -444,6 +444,57 @@ section.sec{border-top-color:rgba(28,28,29,.05)}
 .hero .txt{padding-bottom:20px}
 /* mobile promise legibility */
 @media(max-width:760px){.stm::after{background:linear-gradient(180deg,rgba(12,12,12,.45),rgba(12,12,12,.72))!important}.stm .big{text-shadow:0 1px 18px rgba(0,0,0,.35)}.stm p{color:rgba(255,255,255,.88)!important}}
+/* fullness pass */
+.sec{padding-block:clamp(72px,8.5vw,128px)!important}
+body{color:#2a2a2a}
+.sec p,.pts span,.wor .cards p,.lead{color:#555!important;font-weight:350}
+h2,.sec h2,.about h2{font-weight:300!important}
+.wor .cards div{padding:0 0 28px!important;overflow:hidden;display:flex;flex-direction:column}
+.wor .cards .ph{margin:0 0 24px;aspect-ratio:4/5;overflow:hidden;background:#e7e6e2}
+.wor .cards .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wor .cards div:hover .ph img{transform:scale(1.04)}
+.wor .cards .q,.wor .cards b,.wor .cards p{padding-inline:24px}
+.wor .q{margin-bottom:14px!important;font-size:24px!important}
+.wor .cards b{font-size:19px!important;font-weight:400!important;color:#1c1c1d}
+.wor .cards p{font-size:14.5px!important;line-height:1.75}
+.about .top{align-items:center!important}
+.about .lead{font-size:clamp(17px,1.45vw,20px)!important;line-height:1.9!important;color:#333!important}
+.pts b{font-size:19px!important;color:#1c1c1d}
+.pts span{font-size:15px!important}
+@media(max-width:960px){.wor .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.wor .cards .q,.wor .cards b,.wor .cards p{padding-inline:16px}.wor .cards b{font-size:16px!important}.wor .cards p{font-size:13.5px!important}.wor .cards div{padding-bottom:20px!important}.wor .cards .ph{margin-bottom:16px}}
+/* events */
+.evt{background:#fff}
+.evt .eh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(32px,4vw,52px)}
+.evt .eh p{max-width:26em;margin:0;font-size:14.5px}
+.ecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ec{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px;color:#fff;text-decoration:none;overflow:hidden;background:#222}
+.ec::before{content:"";position:absolute;inset:0;background:var(--im) center 22%/cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ec::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78))}
+.ec:hover::before{transform:scale(1.05)}
+.ec>*{position:relative;z-index:1}
+.ec .tag{position:absolute;top:20px;left:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);padding:5px 10px}
+.ec b{font-weight:400;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.03em;margin-bottom:10px}
+.ec .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.82);word-break:keep-all}
+.ec .go{margin-top:16px;font-size:13px;letter-spacing:.04em;border-top:1px solid rgba(255,255,255,.35);padding-top:12px}
+@media(max-width:960px){.evt .eh{flex-direction:column;align-items:start;gap:14px}.ecards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ec{padding:18px 14px}.ec .tag{top:14px;left:14px;font-size:10px}.ec b{font-size:17px}.ec .d{font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+/* quick bar */
+.qbar{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #e2e1dd;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.qbar a{width:74px;padding:14px 0 12px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#1c1c1d;text-decoration:none;font-size:11px;letter-spacing:-.02em;transition:background .25s,color .25s}
+.qbar a+a{border-top:1px solid #ecebe8}
+.qbar a:first-child{background:#1c1c1d;color:#fff}
+.qbar a:hover{background:#1c1c1d;color:#fff}
+.qbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.qbar .up{font-size:10px;letter-spacing:.15em}
+@media(max-width:1100px){.qbar{display:none}}
+/* event card: photo on top, text below (no text over faces) */
+.ec{aspect-ratio:auto!important;justify-content:flex-start!important;padding:0 0 22px!important;background:#1c1c1d!important}
+.ec::before{position:relative!important;inset:auto!important;display:block;aspect-ratio:4/5;width:100%;margin-bottom:22px}
+.ec::after{display:none}
+.ec b,.ec .d,.ec .go{padding-inline:22px}
+.ec .go{margin-inline:22px;padding-inline:0}
+.ec .tag{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.6)}
+@media(max-width:960px){.ec{padding-bottom:16px!important}.ec::before{margin-bottom:14px}.ec b,.ec .d{padding-inline:14px}.ec .go{margin-inline:14px}}
+.ec .go{margin-top:auto!important}.ec .d{margin-bottom:16px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -452,7 +503,7 @@ section.sec{border-top-color:rgba(28,28,29,.05)}
 <div class="prog" aria-hidden="true"></div><div class="float-img" aria-hidden="true"><img alt="" src="img/n1.jpg"></div><div class="cur" aria-hidden="true"><span>View</span></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top">Prim:ell</a>
- <div class="links"><a href="#about">매장 소개</a><a href="#styles">스타일</a><a href="#price">가격</a><a href="#reviews">리뷰</a><a href="#visit">오시는 길</a></div>
+ <div class="links"><a href="#about">매장 소개</a><a href="#styles">스타일</a><a href="#event">이벤트</a><a href="#price">가격</a><a href="#reviews">리뷰</a><a href="#visit">오시는 길</a></div>
  <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056"><span>예약하기</span></a>
 </div></nav>
 
@@ -485,10 +536,10 @@ section.sec{border-top-color:rgba(28,28,29,.05)}
  <span class="ey">Your concerns</span>
  <h2 class="rv">이런 고민, 있으셨죠?</h2>
  <div class="cards">
-  <div class="rv"><span class="q">01</span><b>펌이 한 달도 안 돼서 풀려요</b><p>모질과 손상 정도를 먼저 보고, 오래 유지되는 약과 롯드를 고릅니다.</p></div>
-  <div class="rv"><span class="q">02</span><b>집에서 말리면 모양이 안 나와요</b><p>드라이 없이 말리기만 해도 모양이 사는 커트 라인을 잡아 드립니다.</p></div>
-  <div class="rv"><span class="q">03</span><b>상한 머리라 시술이 걱정돼요</b><p>손상된 부분은 따로 보호하고, 필요하면 클리닉을 함께 권해 드립니다.</p></div>
-  <div class="rv"><span class="q">04</span><b>어떤 머리가 어울릴지 모르겠어요</b><p>얼굴형·두상·평소 스타일을 듣고 어울리는 길이와 컬을 함께 정합니다.</p></div>
+  <div class="rv"><figure class="ph"><img src="img/n11.jpg" alt="프리멜헤어 긴머리 빌드펌 스타일" loading="lazy"></figure><span class="q">01</span><b>펌이 한 달도 안 돼서 풀려요</b><p>모질과 손상 정도를 먼저 보고, 오래 유지되는 약과 롯드를 고릅니다.</p></div>
+  <div class="rv"><figure class="ph"><img src="img/n9.jpg" alt="프리멜헤어 미디엄 허쉬컷 스타일" loading="lazy"></figure><span class="q">02</span><b>집에서 말리면 모양이 안 나와요</b><p>드라이 없이 말리기만 해도 모양이 사는 커트 라인을 잡아 드립니다.</p></div>
+  <div class="rv"><figure class="ph"><img src="img/n5.jpg" alt="프리멜헤어 긴머리 슬릭컷 스타일" loading="lazy"></figure><span class="q">03</span><b>상한 머리라 시술이 걱정돼요</b><p>손상된 부분은 따로 보호하고, 필요하면 클리닉을 함께 권해 드립니다.</p></div>
+  <div class="rv"><figure class="ph"><img src="img/n4.jpg" alt="프리멜헤어 사이드뱅 미디엄 레이어드 스타일" loading="lazy"></figure><span class="q">04</span><b>어떤 머리가 어울릴지 모르겠어요</b><p>얼굴형·두상·평소 스타일을 듣고 어울리는 길이와 컬을 함께 정합니다.</p></div>
  </div>
 </div></section>
 
@@ -538,6 +589,16 @@ section.sec{border-top-color:rgba(28,28,29,.05)}
  <div class="wrap"><div class="sig" id="sig"><a href="https://www.instagram.com/primell_seungpil/" data-f="n1"><span class="n">01</span><span class="t">레이어드 S컬펌</span><span class="e">Layered</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n2"><span class="n">02</span><span class="t">하이레이어드 C컬펌</span><span class="e">C-curl</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n3"><span class="n">03</span><span class="t">애쉬브라운 롱 하이레이어드</span><span class="e">Color</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n4"><span class="n">04</span><span class="t">사이드뱅 미디엄 레이어드</span><span class="e">Layered</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n5"><span class="n">05</span><span class="t">긴머리 슬릭컷</span><span class="e">Sleek</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n6"><span class="n">06</span><span class="t">긴머리 레이어드 S컬</span><span class="e">S-curl</span></a><a href="https://www.instagram.com/primell_seungpil/" data-f="n7"><span class="n">07</span><span class="t">애쉬블론드 레이어드 슬릭</span><span class="e">Color</span></a></div></div>
  <div class="wrap" style="margin-top:40px"><a class="btn l" href="https://www.instagram.com/primell_seungpil/">인스타그램에서 더 보기 <span class="arw">→</span></a></div>
 </section>
+
+<section class="sec evt" id="event"><div class="wrap">
+ <div class="eh rv"><div><span class="ey">Event &amp; Benefit</span><h2>지금 받을 수 있는 혜택</h2></div><p>이벤트 상품은 다른 할인과 중복되지 않아요. 자세한 조건은 네이버 예약에서 확인해 주세요.</p></div>
+ <div class="ecards">
+  <a class="ec rv" href="https://m.place.naver.com/hairshop/2068662780" style="--im:url(img/n8.jpg)"><span class="tag">First visit</span><b>첫 방문 20% 할인</b><span class="d">네이버 플레이스 '알림받기'로 쿠폰 받기 · 포토리뷰 시 5% 추가 · 받은 날부터 14일</span><span class="go">쿠폰 받기 →</span></a>
+  <a class="ec rv" data-end="2027-01-01" href="https://m.booking.naver.com/booking/13/bizes/1687056" style="--im:url(img/n12.jpg)"><span class="tag">~ 12. 31</span><b>레이어드펌 풀팩</b><span class="d">컷·펌(매직)·나노힐 클리닉 한 번에 · C컬 186,000원 · S컬 198,000원 · 매직 슬릭 183,000원 · 기장 추가 없음</span><span class="go">예약하기 →</span></a>
+  <a class="ec rv" data-end="2027-02-01" href="https://m.booking.naver.com/booking/13/bizes/1687056" style="--im:url(img/n13.jpg)"><span class="tag">~ 1. 31</span><b>수험생 50% 할인</b><span class="d">2027학년도 수능 수험표 지참 시 본인과 동반 1인 · 컷 단독·부분 시술 제외</span><span class="go">예약하기 →</span></a>
+  <a class="ec rv" href="#price" style="--im:url(img/n2.jpg)"><span class="tag">Membership</span><b>VIP 정액권 10~25%</b><span class="d">32만·50만·100만·200만 원권 · 뿌리염색·두피 케어 5+1 쿠폰</span><span class="go">가격 보기 →</span></a>
+ </div>
+</div></section>
 
 <section class="sec proc"><div class="wrap">
  <div class="rv"><span class="ey">Process</span><h2>시술은 이렇게 진행돼요</h2></div>
@@ -672,6 +733,14 @@ section.sec{border-top-color:rgba(28,28,29,.05)}
  <p class="fbig rvf"><span>Prim:ell</span></p>
  <div><span>© 2026 프리멜헤어 미금역점</span><span>The first beauty</span></div>
 </div></footer>
+<aside class="qbar" aria-label="빠른 메뉴">
+ <a href="https://m.booking.naver.com/booking/13/bizes/1687056"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>네이버 예약</span></a>
+ <a href="tel:0317156795"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>전화</span></a>
+ <a href="#visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>오시는 길</span></a>
+ <a href="https://www.instagram.com/primell_seungpil/"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>인스타</span></a>
+ <a href="https://blog.naver.com/primellpartners"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>블로그</span></a>
+ <a href="#top" class="up"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg><span>TOP</span></a>
+</aside>
 <a class="btn float off" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
 
 <script>
@@ -752,5 +821,6 @@ if(!rm){
 new IntersectionObserver(x=>{hv=x[0].isIntersecting;u()},{threshold:.35}).observe(h);
 const vis=new Set();
 const io=new IntersectionObserver(x=>{x.forEach(i=>i.isIntersecting?vis.add(i.target):vis.delete(i.target));ev=vis.size>0;u()});e.forEach(el=>io.observe(el));}</script>
+<script>document.querySelectorAll('[data-end]').forEach(e=>{if(new Date()>=new Date(e.dataset.end+'T00:00:00+09:00'))e.remove()})</script>
 </body>
 </html>
