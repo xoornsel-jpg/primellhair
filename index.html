@@ -287,6 +287,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pinned .hs-bar span{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:0}
 .pinned .sty .head{margin-bottom:30px}
 
+
+/* uncropped cards */
+.card{flex:0 0 auto!important;width:max-content}
+.card .ph{border-radius:14px}
+.card img,.pinned .card .ph img{height:clamp(340px,56vh,540px);width:auto;max-width:none;aspect-ratio:auto!important;object-fit:contain}
+@media(max-width:600px){.card img{height:62vh;max-height:520px}}
+
+
+/* footer & small polish */
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-bottom:clamp(48px,6vw,80px)}
+.fcols p{margin:0;line-height:1.9;color:#cbbcad}.fcols a{color:#efe8df}.fcols a:hover{color:var(--acc)}
+.fh{display:block;font:italic 18px "Cormorant Garamond",serif;color:var(--acc);margin-bottom:12px}
+footer .fbig{overflow:hidden}footer .fbig span{display:block;transform:translateY(100%);transition:transform 1.4s cubic-bezier(.19,1,.22,1)}
+footer.in .fbig span,footer .fbig.in span{transform:none}
+footer .wrap>div:last-child{border-top-color:rgba(239,232,223,.14)}
+@media(max-width:760px){.fcols{grid-template-columns:1fr;gap:28px}}
+.st{display:block;font-style:normal;font-size:18px;letter-spacing:.18em;color:#d9b98f;margin:6px 0 4px;font-family:system-ui}
+.card img{height:clamp(320px,50vh,480px)}
+nav .links a{position:relative}nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+
 /* motion upgrade */
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.19,1,.22,1) forwards}
@@ -423,7 +444,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 <section class="sec rev" id="reviews"><div class="wrap grid">
  <div class="rv">
   <span class="ey">Reviews</span>
-  <div class="stars">4.99<small>네이버 방문자 리뷰 392개 · 블로그·카페 리뷰 111개</small></div>
+  <div class="stars">4.99<em class="st" aria-label="별점 5점 만점에 4.99">★★★★★</em><small>네이버 방문자 리뷰 392개 · 블로그·카페 리뷰 111개</small></div>
   <div class="qs" id="qs">
    <p class="q on">"부시시해서 고민이었는데 레이어드펌 받고 완전 깔끔해져서 대만족"</p>
    <p class="q">"파마가 잘 안 먹어서 두세 번 AS 받던 머리였는데 여기선 한 방에"</p>
@@ -478,8 +499,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 </div></section>
 
 <footer><div class="wrap">
- <p class="fbig">Prim:ell</p>
- <div><span>프리멜헤어 미금역점 · 경기 성남시 분당구 미금일로90번길 32, 2층 204호 · <a href="tel:050713295380">0507-1329-5380</a></span><span><a href="https://www.instagram.com/primell_seungpil/">Instagram</a> · <a href="https://m.place.naver.com/hairshop/2068662780">Naver Place</a></span></div>
+ <div class="fcols">
+  <div><span class="fh">Visit</span><p>경기 성남시 분당구 미금일로90번길 32<br>웰파크빌딩 2층 204호 (구미동)<br>미금역 4번 출구 도보 3분 · 지하 B2·B3 무료주차</p></div>
+  <div><span class="fh">Open</span><p>화–일 10:30–20:30<br>매주 월요일 휴무<br>1:1 예약제</p></div>
+  <div><span class="fh">Contact</span><p><a href="tel:050713295380">0507-1329-5380</a><br><a href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버 예약</a> · <a href="https://m.place.naver.com/hairshop/2068662780">네이버 플레이스</a><br><a href="https://www.instagram.com/primell_seungpil/">Instagram</a></p></div>
+ </div>
+ <p class="fbig rvf"><span>Prim:ell</span></p>
+ <div><span>© 2026 프리멜헤어 미금역점</span><span>The first beauty</span></div>
 </div></footer>
 <a class="btn float" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
 
@@ -547,6 +573,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 {const imgs=document.querySelectorAll('.sp-img img'),num=document.querySelector('.sp-num b'),steps=document.querySelectorAll('.step');
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;steps.forEach(x=>x.classList.toggle('on',x===e.target));imgs.forEach((im,k)=>im.classList.toggle('on',k===i));num.textContent='0'+(i+1)}),{rootMargin:'-45% 0px -45% 0px'});
  steps.forEach(x=>so.observe(x));}
+{const f=document.querySelector('.rvf');if(f){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){f.classList.add('in');o.disconnect()}}),{threshold:.3});o.observe(f)}}
 // progress bar
 {const pb=document.querySelector('.prog');addEventListener('scroll',()=>{pb.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});}
 
