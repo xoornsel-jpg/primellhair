@@ -36,7 +36,7 @@
 {"@type":"Question","name":"첫 방문 할인이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네이버 예약으로 첫 방문 시 최대 50% 쿠폰을 받을 수 있습니다."}}]}
 </script>
 <style>
-:root{color-scheme:light;--bg:#f4f2ef;--paper:#fbfaf8;--ink:#161514;--mute:#7a746e;--line:#dedad5;--dark:#141312;--mocha:#3b2f27;--acc:#a8865f}
+:root{color-scheme:light;--bg:#efe8df;--paper:#f7f2ec;--ink:#3b2f27;--mute:#7d6c5f;--line:#ddd0c3;--dark:#3b2f27;--mocha:#5a4638;--acc:#a08470}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -49,16 +49,17 @@ p{margin:0 0 1em;word-break:keep-all}
 .sec{padding-block:clamp(80px,11vw,160px)}
 .ey{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--acc);margin:0 0 18px;display:block}
 .logo{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:26px;text-decoration:none;letter-spacing:.01em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;background:var(--ink);color:#fff;font-size:15px;font-weight:400;text-decoration:none;border:1px solid var(--ink);transition:background .3s,color .3s}
+.btn{border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;background:var(--ink);color:#fff;font-size:15px;font-weight:400;text-decoration:none;border:1px solid var(--ink);transition:background .3s,color .3s}
 .btn:hover{background:transparent;color:var(--ink)}
+.card img,.col img,.vis figure img{border-radius:14px}
 .btn.w{background:#fff;color:var(--ink);border-color:#fff}.btn.w:hover{background:transparent;color:#fff}
 .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.o:hover{background:#fff;color:var(--ink)}
 .btn.l{background:transparent;color:var(--ink)}.btn.l:hover{background:var(--ink);color:#fff}
 .arw{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
-nav.on{background:rgba(244,242,239,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav{position:fixed;inset:0 0 auto;z-index:20;color:var(--ink);transition:background .4s,color .4s,box-shadow .4s}
+nav.on{background:rgba(239,232,223,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;gap:32px;height:70px}
 nav .logo{margin-right:auto}
 .links{display:flex;gap:30px;font-size:14px;font-weight:400}
@@ -69,23 +70,18 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 @media(max-width:860px){.links{display:none}}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;background:var(--dark);color:#fff;overflow:hidden}
-.tri{position:absolute;top:0;bottom:0;right:0;width:62%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-.tri div{overflow:hidden}
-.tri img,.tri video{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
-.tri img{animation:kb 18s ease-out both}
-.tri div:nth-child(2) img{animation-delay:.25s}.tri div:nth-child(3) img{animation-delay:.5s}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:linear-gradient(90deg,rgba(20,19,18,.55) 0%,rgba(20,19,18,0) 30%),linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 22%)}
-.hero .txt{position:absolute;z-index:2;left:0;width:min(52%,700px);bottom:clamp(48px,10vh,110px);padding-left:max(5vw,20px)}
-.hero .ey{color:#e6d6c2}
-.hero h1{font-size:clamp(42px,5.6vw,88px);line-height:1.05;font-weight:300}
-.hero p{max-width:34em;color:rgba(255,255,255,.82);font-size:clamp(15px,1.4vw,18px);margin:24px 0 32px}
+.hero{position:relative;min-height:100svh;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;padding:110px max(5vw,20px) 56px;max-width:1280px;margin:0 auto}
+.hero .ey{color:var(--acc);font-size:22px}
+.hero h1{font-size:clamp(40px,4.6vw,68px);line-height:1.28;font-weight:300}
+.hero p{max-width:30em;color:var(--mute);font-size:clamp(15px,1.25vw,17px);line-height:1.95;margin:26px 0 38px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.scroll-cue{position:absolute;z-index:2;right:max(5vw,20px);bottom:clamp(40px,8vh,90px);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;writing-mode:vertical-rl;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:14px}
-.scroll-cue::after{content:"";width:1px;height:64px;background:rgba(255,255,255,.5)}
-@media(max-width:860px){.tri{width:100%;grid-template-columns:1fr}.tri div:not(:first-child){display:none}.hero::after{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(10,9,8,.15) 50%,rgba(10,9,8,.88) 100%)}.hero .txt{width:auto;right:0;padding-right:max(5vw,20px)}.scroll-cue{display:none}}
-
+.arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;height:min(74svh,700px)}
+.arch div{overflow:hidden;border-radius:999px 999px 16px 16px;background:#e2d7ca}
+.arch div:last-child{margin-top:64px}
+.arch video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.hero .meta{display:flex;gap:28px;margin-top:44px;font-size:13px;color:var(--mute)}
+.hero .meta b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:36px}.arch{height:auto;order:-1}.arch div{aspect-ratio:3/4.4}.arch div:last-child{margin-top:40px}.hero .meta{gap:20px}}
 
 /* about */
 .about .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
@@ -219,20 +215,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div></nav>
 
 <header class="hero" id="top">
- <div class="tri">
+ <div class="txt">
+  <span class="ey">The first beauty</span>
+  <h1>첫 번째 아름다움,<br>프리멜헤어</h1>
+  <p>얼굴형과 모질을 먼저 진단하고, 집에서 말리기만 해도 모양이 사는 머리를 만듭니다. 분당 미금역, 커트부터 펌·염색·클리닉까지 1:1 예약제로 상담합니다.</p>
+  <div class="cta">
+   <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
+   <a class="btn l" href="#styles">스타일 보기</a>
+  </div>
+  <div class="meta"><span><b>4.99</b>네이버 별점</span><span><b>1:1</b>예약제 살롱</span><span><b>3분</b>미금역 4번 출구</span></div>
+ </div>
+ <div class="arch">
   <div><video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="프리멜헤어 다크브라운 레이어드 시술 후 영상"></video></div>
   <div><video src="img/hero2.mp4" poster="img/hero2-poster.jpg" autoplay muted loop playsinline aria-label="프리멜헤어 루즈컬펌 시술 후 영상"></video></div>
  </div>
- <div class="txt">
-  <span class="ey">Prim:ell · 분당 미금역 미용실</span>
-  <h1>첫 번째 아름다움,<br>프리멜헤어</h1>
-  <p>얼굴형과 모질을 먼저 진단하고, 집에서 말리기만 해도 모양이 사는 머리를 만듭니다. 커트, 펌, 염색, 클리닉까지 1:1 예약제로 편하게 상담하세요.</p>
-  <div class="cta">
-   <a class="btn w" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
-   <a class="btn o" href="#styles">스타일 보기</a>
-  </div>
- </div>
- <div class="scroll-cue">Scroll</div>
 </header>
 
 
@@ -323,7 +319,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
    <a class="btn l" href="https://m.place.naver.com/hairshop/2068662780">네이버 지도</a>
   </div>
  </div>
- <figure class="rv"><img src="img/s09.jpg" alt="프리멜헤어 매장 로고 벽 앞 롱 레이어드 스타일" loading="lazy"></figure>
+ <figure class="rv"><img src="img/n6.jpg" alt="프리멜헤어 긴머리 레이어드 S컬 스타일" loading="lazy"></figure>
 </div></section>
 
 <section class="sec faq"><div class="wrap grid">
