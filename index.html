@@ -249,6 +249,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(hover:none),(max-width:860px){.cur{display:none}}
 .rail{cursor:grab}.rail.drag{cursor:grabbing;scroll-snap-type:none}.rail.drag img{pointer-events:none}
 
+
+/* sticky space */
+.space{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);margin-top:clamp(64px,8vw,120px)}
+.sp-img{position:sticky;top:96px;height:calc(100svh - 140px);max-height:760px;border-radius:999px 999px 18px 18px;overflow:hidden;background:#d9ccbe}
+.sp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 1.6s cubic-bezier(.19,1,.22,1)}
+.sp-img img.on{opacity:1;transform:none}
+.sp-num{position:absolute;right:24px;bottom:20px;color:#fff;font:italic 18px "Cormorant Garamond",serif;text-shadow:0 1px 10px rgba(0,0,0,.4)}.sp-num b{font-size:30px;font-weight:400}
+.step{min-height:80svh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(28px,3vw,42px);margin-bottom:18px}.step p{color:var(--mute);max-width:24em}
+.step .m{display:none}
+@media(max-width:860px){.space{grid-template-columns:1fr}.sp-img{display:none}.step{min-height:0;opacity:1;margin-bottom:56px}.step .m{display:block;border-radius:16px;margin-top:20px;aspect-ratio:4/3;object-fit:cover;width:100%}}
+/* signature index */
+.sig{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line)}
+.sig a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s cubic-bezier(.19,1,.22,1),color .3s}
+.sig a:hover{padding-left:24px;color:var(--acc)}
+.sig .n{font:italic 20px "Cormorant Garamond",serif;color:var(--acc)}
+.sig .t{font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(24px,3.2vw,46px);line-height:1.2}
+.sig .e{font:italic 18px "Cormorant Garamond",serif;color:var(--mute)}
+.float-img{position:fixed;left:0;top:0;z-index:60;width:260px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .35s,transform .5s cubic-bezier(.19,1,.22,1)}
+.float-img.on{opacity:1;transform:scale(1)}.float-img img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+@media(hover:none),(max-width:860px){.float-img{display:none}.sig a{grid-template-columns:44px 1fr}.sig .e{display:none}}
+.prog{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:30;width:0}
+
 /* motion upgrade */
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.19,1,.22,1) forwards}
@@ -278,7 +302,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 </head>
 <body>
 <div class="intro" aria-hidden="true"><b><span>Prim:ell</span></b><i>The first beauty</i></div>
-<div class="cur" aria-hidden="true"><span>View</span></div>
+<div class="prog" aria-hidden="true"></div><div class="float-img" aria-hidden="true"><img alt="" src="img/n1.jpg"></div><div class="cur" aria-hidden="true"><span>View</span></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top">Prim:ell</a>
  <div class="links"><a href="#about">매장 소개</a><a href="#styles">스타일</a><a href="#price">가격</a><a href="#reviews">리뷰</a><a href="#visit">오시는 길</a></div>
@@ -333,10 +357,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
   <div><b>집에서 쉬운 머리</b><span>고데기 없이 말리기만 해도 모양이 사는 디자인을 만듭니다.</span></div>
   <div><b>여성·남성 모두</b><span>레이어드·C컬·S컬, 염색, 댄디컷과 쉐도우펌까지 함께 합니다.</span></div>
  </div>
- <div class="col rv">
-  <figure><img src="img/salon1.jpg" alt="프리멜헤어 미금역점 홀 전경" loading="lazy"><figcaption>창이 넓은 홀</figcaption></figure>
-  <figure><img src="img/salon2.jpg" alt="프리멜헤어 커트석" loading="lazy"><figcaption>칸막이로 나뉜 커트석</figcaption></figure>
-  <figure><img src="img/salon3.jpg" alt="프리멜헤어 샴푸실" loading="lazy"><figcaption>따로 있는 샴푸실</figcaption></figure>
+ <div class="space">
+  <div class="sp-img" aria-hidden="false">
+   <img class="on" src="img/salon1.jpg" alt="프리멜헤어 미금역점 홀 전경" loading="lazy">
+   <img src="img/salon2.jpg" alt="프리멜헤어 커트석" loading="lazy">
+   <img src="img/salon3.jpg" alt="프리멜헤어 샴푸실" loading="lazy">
+   <span class="sp-num"><b>01</b> / 03</span>
+  </div>
+  <div class="sp-txt">
+   <div class="step" data-i="0"><span class="ey">The hall</span><h3>빛이 드는 넓은 홀</h3><p>큰 창으로 자연광이 들어와서, 시술 중에도 실제 머리 색과 결을 정확하게 볼 수 있어요.</p><img class="m" src="img/salon1.jpg" alt="" loading="lazy"></div>
+   <div class="step" data-i="1"><span class="ey">Private seat</span><h3>칸막이로 나뉜 커트석</h3><p>옆 손님 눈치 볼 필요 없이, 디자이너와 편하게 상담하고 시술받을 수 있어요.</p><img class="m" src="img/salon2.jpg" alt="" loading="lazy"></div>
+   <div class="step" data-i="2"><span class="ey">Shampoo room</span><h3>따로 있는 샴푸실</h3><p>조용한 별도 공간에서 누워서 편하게 샴푸와 클리닉을 받으세요.</p><img class="m" src="img/salon3.jpg" alt="" loading="lazy"></div>
+  </div>
  </div>
 </div></section>
 
@@ -352,6 +384,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
   <div class="ctl"><button type="button" id="prev" aria-label="이전 스타일">←</button><button type="button" id="next" aria-label="다음 스타일">→</button></div>
  </div>
  <div class="rail" id="rail"></div>
+ <div class="wrap"><div class="sig" id="sig"></div></div>
  <div class="wrap" style="margin-top:40px"><a class="btn l" href="https://www.instagram.com/primell_seungpil/">인스타그램에서 더 보기 <span class="arw">→</span></a></div>
 </section>
 
@@ -481,10 +514,25 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const cur=document.querySelector('.cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
  (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
- document.addEventListener('mouseover',e=>{const t=e.target;cur.classList.toggle('big',!!t.closest('.card,.col figure,.arch'));cur.classList.toggle('btn-h',!!t.closest('a.btn,button'))});
+ document.addEventListener('mouseover',e=>{const t=e.target;cur.classList.toggle('big',!!t.closest('.card,.arch,.sp-img'));cur.classList.toggle('btn-h',!!t.closest('a.btn,button'))});
  // magnetic buttons
  document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 }
+
+// signature index
+{const sig=document.getElementById('sig');const top=styles.slice(0,7);
+ sig.innerHTML=top.map(([f,n,e],i)=>`<a href="https://www.instagram.com/primell_seungpil/" data-f="${f}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${n}</span><span class="e">${e}</span></a>`).join('');
+ const fl=document.querySelector('.float-img'),fi=fl.querySelector('img');let fx=0,fy=0,gx=0,gy=0;
+ sig.addEventListener('mousemove',e=>{gx=e.clientX+30;gy=e.clientY-180});
+ sig.querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>{fi.src='img/'+a.dataset.f+'.jpg';fl.classList.add('on')});a.addEventListener('mouseleave',()=>fl.classList.remove('on'))});
+ (function lp(){fx+=(gx-fx)*.14;fy+=(gy-fy)*.14;fl.style.left=fx+'px';fl.style.top=fy+'px';requestAnimationFrame(lp)})();}
+// sticky space steps
+{const imgs=document.querySelectorAll('.sp-img img'),num=document.querySelector('.sp-num b'),steps=document.querySelectorAll('.step');
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;steps.forEach(x=>x.classList.toggle('on',x===e.target));imgs.forEach((im,k)=>im.classList.toggle('on',k===i));num.textContent='0'+(i+1)}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(x=>so.observe(x));}
+// progress bar
+{const pb=document.querySelector('.prog');addEventListener('scroll',()=>{pb.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});}
+
 // drag rail
 {const r=document.getElementById('rail');let d=false,sx=0,sl=0,mv=0;
  r.addEventListener('mousedown',e=>{d=true;mv=0;sx=e.pageX;sl=r.scrollLeft;r.classList.add('drag')});
