@@ -29,7 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"미금역 근처에 손상 적은 펌 잘하는 미용실이 있나요?","acceptedAnswer":{"@type":"Answer","text":"프리멜헤어 미금역점은 미금역 4번 출구에서 걸어서 3~4분 거리입니다. 모질을 먼저 진단하고 손상을 줄이는 방법으로 시술합니다."}},
-{"@type":"Question","name":"다른 미용실에서 망친 펌이나 염색도 고칠 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 프리멜헤어에는 파마가 잘 안 먹던 머리나 얼룩진 염색을 바로잡으러 오시는 손님이 많습니다. 상태를 먼저 진단한 뒤 방법과 가격을 안내합니다."}},
+{"@type":"Question","name":"펌이나 염색이 마음에 들지 않을 때도 상담할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 파마가 잘 안 나왔거나 염색 톤이 고르지 않은 머리도 상태를 먼저 진단한 뒤, 무리 없는 방법과 가격을 안내해 드립니다."}},
 {"@type":"Question","name":"주차가 되나요?","acceptedAnswer":{"@type":"Answer","text":"웰파크빌딩 지하 B2·B3층에 무료로 주차할 수 있습니다."}},
 {"@type":"Question","name":"영업시간과 휴무일은?","acceptedAnswer":{"@type":"Answer","text":"화요일부터 일요일까지 10:30~20:30, 월요일 휴무이며 예약 우선으로 운영합니다."}},
 {"@type":"Question","name":"남자 머리도 하나요?","acceptedAnswer":{"@type":"Answer","text":"네, 여성·남성 모두 시술합니다. 남자 커트부터 다운펌, 쉐도우·가르마펌, 볼륨펌까지 남성 스타일 전반을 디자인해요. 메뉴와 가격은 네이버 예약에서 확인하실 수 있어요."}},
@@ -222,7 +222,7 @@ footer{background:var(--dark);color:#958d84;padding:clamp(64px,8vw,110px) 0 40px
 footer .wrap>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid #2a2725;padding-top:28px}
 footer a{text-decoration:none}
 
-.float{position:fixed;left:16px;right:16px;bottom:14px;z-index:19;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.float{position:fixed;left:16px;right:16px;bottom:14px;z-index:19;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.19,1,.22,1),opacity .4s}.float.off{transform:translateY(130%);opacity:0;pointer-events:none}
 @media(max-width:760px){.float{display:flex}body{padding-bottom:80px}}
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
@@ -512,7 +512,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
  <p class="fbig rvf"><span>Prim:ell</span></p>
  <div><span>© 2026 프리멜헤어 미금역점</span><span>The first beauty</span></div>
 </div></footer>
-<a class="btn float" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
+<a class="btn float off" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
 
 <script>
 {
@@ -536,7 +536,7 @@ const kw=[["원하는 스타일로 잘해줘요",337],["친절해요",279],["시
 $('kw').innerHTML=kw.map(([k,n])=>`<div><span>${k}</span><s>${n}</s><i style="--w:${n/337*100}%"></i></div>`).join('');
 const faq=[
  ["미금역 근처에 손상 적은 펌 잘하는 미용실이 있나요?","프리멜헤어는 미금역 4번 출구에서 걸어서 3~4분 거리입니다. 모질을 먼저 진단하고 손상을 줄이는 방법으로 시술합니다."],
- ["다른 미용실에서 망친 펌이나 염색도 고칠 수 있나요?","네. 프리멜헤어에는 파마가 잘 안 먹던 머리나 얼룩진 염색을 바로잡으러 오시는 손님이 많습니다. 상태를 먼저 진단한 뒤 방법과 가격을 안내합니다."],
+ ["펌이나 염색이 마음에 들지 않을 때도 상담할 수 있나요?","네. 파마가 잘 안 나왔거나 염색 톤이 고르지 않은 머리도 상태를 먼저 진단한 뒤, 무리 없는 방법과 가격을 안내해 드립니다."],
  ["주차가 되나요?","웰파크빌딩 지하 B2·B3층에 무료로 주차할 수 있습니다."],
  ["영업시간과 휴무일은?","화요일부터 일요일까지 10:30~20:30, 월요일은 쉽니다. 예약 우선으로 운영합니다."],
  ["남자 머리도 하나요?","네, 여성·남성 모두 시술합니다. 남자 커트부터 다운펌, 쉐도우·가르마펌, 볼륨펌까지 남성 스타일 전반을 디자인해요. 메뉴와 가격은 네이버 예약에서 확인하실 수 있어요."],
@@ -611,5 +611,9 @@ if(!rm){
 
 }
 </script>
+<script>{const f=document.querySelector('.float'),h=document.querySelector('.hero'),e=document.querySelectorAll('.fin,footer');let hv=true,ev=false;const u=()=>f.classList.toggle('off',hv||ev);
+new IntersectionObserver(x=>{hv=x[0].isIntersecting;u()},{threshold:.35}).observe(h);
+const vis=new Set();
+const io=new IntersectionObserver(x=>{x.forEach(i=>i.isIntersecting?vis.add(i.target):vis.delete(i.target));ev=vis.size>0;u()});e.forEach(el=>io.observe(el));}</script>
 </body>
 </html>
