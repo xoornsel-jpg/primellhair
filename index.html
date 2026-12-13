@@ -86,12 +86,6 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .scroll-cue::after{content:"";width:1px;height:64px;background:rgba(255,255,255,.5)}
 @media(max-width:860px){.tri{width:100%;grid-template-columns:1fr}.tri div:not(:first-child){display:none}.hero::after{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(10,9,8,.15) 50%,rgba(10,9,8,.88) 100%)}.hero .txt{width:auto;right:0;padding-right:max(5vw,20px)}.scroll-cue{display:none}}
 
-/* marquee */
-.mq{background:var(--dark);color:#d8cfc4;overflow:hidden;border-top:1px solid #2a2725;padding:22px 0}
-.mq .row{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3.4vw,44px);white-space:nowrap;padding-right:56px}
-.mq span i{font-style:normal;color:var(--acc);padding-left:56px}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* about */
 .about .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
@@ -241,7 +235,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  <div class="scroll-cue">Scroll</div>
 </header>
 
-<div class="mq" aria-hidden="true"><div class="row" id="mq"></div></div>
 
 <section class="sec about" id="about"><div class="wrap">
  <div class="top">
@@ -347,9 +340,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <script>
 {
 const $=id=>document.getElementById(id);
-const words=['Layered','C-curl','S-curl','Wave','Sleek','Color','Clinic',"Men's cut"];
-const one=words.map(w=>`<span>${w}<i>✦</i></span>`).join('');
-$('mq').innerHTML=one+one;
 const styles=[['s01','레이어드 웨이브펌','Layered'],['s03','빌드펌 미디엄 C컬','C-curl'],['s05','코퍼브라운 웨이브','Color'],['s04','엘리자벳펌','Wave'],['s06','앞머리 단발','Bob'],['s02','애쉬브라운 S웨이브','S-curl'],['s08','레이어드컷','Cut'],['s07','물결펌 · 시스루뱅','Wave'],['s10','C컬펌 · 사이드뱅','C-curl'],['s09','롱 레이어드','Layered']];
 $('rail').innerHTML=styles.map(([f,n,e])=>`<figure class="card"><div class="ph"><img src="img/${f}.jpg" alt="프리멜헤어 ${n}" loading="lazy"></div><figcaption>${n}<span>${e}</span></figcaption></figure>`).join('');
 const rail=$('rail');
