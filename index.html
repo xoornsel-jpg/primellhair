@@ -128,8 +128,8 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 
 /* statement */
 .stm{background:var(--mocha);color:#efe7dd;text-align:center}
-.stm .big{font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(28px,4.6vw,60px);line-height:1.4;margin:0 auto 28px;max-width:16em}
-.stm p{max-width:36em;margin-inline:auto;color:#cdbfb0}
+.stm .big{color:#fff;font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(28px,4.6vw,60px);line-height:1.4;margin:0 auto 28px;max-width:16em}
+.stm p{max-width:36em;margin-inline:auto;color:#e6dbcf}
 .stm .ey{color:var(--acc)}
 
 /* styles */
@@ -225,7 +225,31 @@ footer a{text-decoration:none}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .js .rv.in{opacity:1;transform:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+/* motion upgrade */
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.19,1,.22,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.14s}
+@keyframes up{to{transform:none}}
+.hero .ey,.hero p,.hero .cta{opacity:0;animation:fade 1.2s ease forwards}
+.hero .ey{animation-delay:.05s}.hero p{animation-delay:.45s}.hero .cta{animation-delay:.6s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.arch div{clip-path:inset(100% 0 0 0 round 999px 999px 16px 16px);animation:rise 1.5s cubic-bezier(.77,0,.18,1) forwards}
+.arch div:last-child{animation-delay:.18s}
+@keyframes rise{to{clip-path:inset(0 0 0 0 round 999px 999px 16px 16px)}}
+.arch video{transform:scale(1.15);animation:zoomout 2.4s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes zoomout{to{transform:scale(1)}}
+.arch{will-change:transform}
+.js .card .ph,.js .col figure{clip-path:inset(12% 0 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+.js .rv.in .card .ph,.js .col.in figure,.js .col figure.in,.js .card.in .ph{clip-path:inset(0 0 0 0)}
+.card figcaption{transition:transform .5s}.card:hover figcaption{transform:translateX(6px)}
+.stm{position:relative;overflow:hidden;background:#2b221c;padding-block:clamp(120px,16vw,220px)}
+.stm .bgimg{position:absolute;inset:-18% 0;background:url(img/salon1.jpg) center/cover;opacity:.3;filter:blur(1.5px);will-change:transform}
+.stm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,34,28,.55),rgba(43,34,28,.25) 50%,rgba(43,34,28,.6))}
+.stm .wrap{position:relative;z-index:1}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+@media(prefers-reduced-motion:reduce){.hero h1 .ln>span,.arch div,.arch video,.hero .ey,.hero p,.hero .cta{transform:none!important;opacity:1!important;clip-path:none!important}.js .card .ph,.js .col figure{clip-path:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -239,7 +263,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <header class="hero" id="top">
  <div class="txt">
   <span class="ey">The first beauty</span>
-  <h1>첫 번째 아름다움,<br>프리멜헤어</h1>
+  <h1><span class="ln"><span>첫 번째 아름다움,</span></span><span class="ln"><span>프리멜헤어</span></span></h1>
   <p>얼굴형과 모질을 먼저 진단하고, 집에서 말리기만 해도 모양이 사는 머리를 만듭니다. 분당 미금역, 커트부터 펌·염색·클리닉까지 1:1 예약제로 상담합니다.</p>
   <div class="cta">
    <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
@@ -253,8 +277,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </header>
 
 <div class="trust"><div class="wrap">
- <div><b>4.99</b><span>네이버 별점</span></div>
- <div><b>390+</b><span>방문자 리뷰</span></div>
+ <div><b data-n="4.99">4.99</b><span>네이버 별점</span></div>
+ <div><b data-n="390" data-s="+">390+</b><span>방문자 리뷰</span></div>
  <div><b>1:1</b><span>예약제 상담</span></div>
  <div><b>3분</b><span>미금역 4번 출구</span></div>
  <div><b>Free</b><span>지하 B2·B3 무료주차</span></div>
@@ -291,7 +315,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  </div>
 </div></section>
 
-<section class="sec stm"><div class="wrap rv">
+<section class="sec stm"><div class="bgimg" aria-hidden="true"></div><div class="wrap rv">
  <span class="ey">Our promise</span>
  <p class="big">그날 미용실에서만 예쁜 머리를 만들지 않습니다.</p>
  <p>집에서 말리기만 해도 모양이 살고, 다음 방문 때 머릿결이 더 좋아져 있는 머리. 프리멜헤어의 모든 디자이너가 지키는 기준입니다.</p>
@@ -388,7 +412,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 {
 const $=id=>document.getElementById(id);
 const styles=[['n1','레이어드 S컬펌','Layered'],['n2','하이레이어드 C컬펌','C-curl'],['n3','애쉬브라운 롱 하이레이어드','Color'],['n4','사이드뱅 미디엄 레이어드','Layered'],['n5','긴머리 슬릭컷','Sleek'],['n6','긴머리 레이어드 S컬','S-curl'],['n7','애쉬블론드 레이어드 슬릭','Color'],['s06','앞머리 단발','Bob'],['s05','코퍼브라운 웨이브','Color'],['s04','엘리자벳펌','Wave']];
-$('rail').innerHTML=styles.map(([f,n,e])=>`<figure class="card"><div class="ph"><img src="img/${f}.jpg" alt="프리멜헤어 ${n}" loading="lazy"></div><figcaption>${n}<span>${e}</span></figcaption></figure>`).join('');
+$('rail').innerHTML=styles.map(([f,n,e])=>`<figure class="card rv"><div class="ph"><img src="img/${f}.jpg" alt="프리멜헤어 ${n}" loading="lazy"></div><figcaption>${n}<span>${e}</span></figcaption></figure>`).join('');
 const rail=$('rail');
 const step=d=>{const c=rail.querySelector('.card');rail.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'})};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -418,10 +442,22 @@ const dots=[...$('dots').children];
 const show=i=>{qs[qi].classList.remove('on');dots[qi].classList.remove('on');qi=(i+qs.length)%qs.length;qs[qi].classList.add('on');dots[qi].classList.add('on')};
 dots.forEach((b,i)=>b.onclick=()=>{show(i);clearInterval(timer)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(qi+1),5000);
-const nav=$('nav');const onScroll=()=>nav.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const nav=$('nav');const onScroll=()=>nav.classList.toggle('on',scrollY>10);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
+if(!('IntersectionObserver' in window))document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+/* motion */
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){
+ const bg=document.querySelector('.stm .bgimg'),ar=document.querySelector('.arch'),st=document.querySelector('.stm');
+ const par=()=>{const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){bg.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.18}px)`}
+  if(ar&&innerWidth>860){ar.style.transform=`translateY(${Math.min(scrollY,900)*-.08}px)`}};
+ addEventListener('scroll',par,{passive:true});par();
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,t=parseFloat(el.dataset.n),d=(el.dataset.n.split('.')[1]||'').length,sfx=el.dataset.s||'';const t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/1600),v=t*(1-Math.pow(1-k,3));el.textContent=v.toFixed(d)+sfx;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+}
+
 }
 </script>
 </body>
