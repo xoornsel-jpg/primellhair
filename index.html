@@ -145,6 +145,7 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .card:hover img{transform:scale(1.05)}
 .card figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:15px;font-weight:400}
 .card figcaption span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--mute);font-size:16px}
+.card figcaption{flex-direction:column-reverse;align-items:flex-start;gap:2px}.card figcaption span{font-size:14px;letter-spacing:.04em}
 @media(max-width:600px){.card{flex-basis:76vw}}
 
 /* process */
@@ -512,8 +513,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 <script>
 {
 const $=id=>document.getElementById(id);
-const styles=[['n1','레이어드 S컬펌','Layered'],['n2','하이레이어드 C컬펌','C-curl'],['n3','애쉬브라운 롱 하이레이어드','Color'],['n4','사이드뱅 미디엄 레이어드','Layered'],['n5','긴머리 슬릭컷','Sleek'],['n6','긴머리 레이어드 S컬','S-curl'],['n7','애쉬블론드 레이어드 슬릭','Color'],['s06','앞머리 단발','Bob'],['s05','코퍼브라운 웨이브','Color'],['s04','엘리자벳펌','Wave']];
-$('rail').innerHTML=styles.map(([f,n,e])=>`<figure class="card rv"><div class="ph"><img src="img/${f}.jpg" alt="프리멜헤어 ${n}" loading="lazy"></div><figcaption>${n}<span>${e}</span></figcaption></figure>`).join('');
+const styles=[['n1','레이어드 S컬펌','Layered'],['n2','하이레이어드 C컬펌','C-curl'],['n3','애쉬브라운 롱 하이레이어드','Color'],['n4','사이드뱅 미디엄 레이어드','Layered'],['n5','긴머리 슬릭컷','Sleek'],['n6','긴머리 레이어드 S컬','S-curl'],['n7','애쉬블론드 레이어드 슬릭','Color'],['n8','브라운 시스루뱅 레이어드','Color'],['n9','미디엄 허쉬컷','Cut'],['n10','시스루뱅 롱 레이어드컷','Cut'],['n11','긴머리 빌드펌','Wave'],['n12','롱 S컬 레이어드펌','S-curl'],['n13','미디엄 레이어드 C컬','Layered']];
+const H={n1:1089,n3:1200,n7:1200};
+$('rail').innerHTML=styles.map(([f,n,e])=>`<figure class="card rv"><div class="ph"><img src="img/${f}.jpg" alt="프리멜헤어 ${n}" width="900" height="${H[f]||1125}" loading="lazy"></div><figcaption>${n}<span>${e}</span></figcaption></figure>`).join('');
 const rail=$('rail');
 const step=d=>{const c=rail.querySelector('.card');rail.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'})};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -583,7 +585,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const mq=matchMedia('(min-width:861px) and (hover:hover)');let dist=0;
  const setup=()=>{if(mq.matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sec.classList.add('pinned');rail.scrollLeft=0;dist=Math.max(0,rail.scrollWidth-rail.clientWidth);hs.style.height=(innerHeight+dist)+'px'}else{sec.classList.remove('pinned');hs.style.height='';rail.style.transform=''}upd()};
  const upd=()=>{if(!sec.classList.contains('pinned'))return;const r=hs.getBoundingClientRect();const k=Math.min(1,Math.max(0,-r.top/dist||0));rail.style.transform=`translateX(${-k*dist}px)`;bar.style.width=(k*100)+'%'};
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',setup);addEventListener('load',setup);setup();}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',setup);addEventListener('load',setup);rail.querySelectorAll('img').forEach(i=>i.addEventListener('load',setup));setup();}
 
 // drag rail
 {const r=document.getElementById('rail');let d=false,sx=0,sl=0,mv=0;
