@@ -72,7 +72,8 @@ nav:not(.on) .btn:hover span{color:var(--ink)}
 .hero{position:relative;height:100svh;min-height:620px;max-height:1000px;background:var(--dark);color:#fff;overflow:hidden}
 .tri{position:absolute;top:0;bottom:0;right:0;width:62%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
 .tri div{overflow:hidden}
-.tri img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:kb 18s ease-out both}
+.tri img,.tri video{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.tri img{animation:kb 18s ease-out both}
 .tri div:nth-child(2) img{animation-delay:.25s}.tri div:nth-child(3) img{animation-delay:.5s}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:linear-gradient(90deg,rgba(20,19,18,.55) 0%,rgba(20,19,18,0) 30%),linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 22%)}
@@ -226,7 +227,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <header class="hero" id="top">
  <div class="tri">
   <div><img src="img/s01.jpg" alt="프리멜헤어 레이어드 웨이브펌" fetchpriority="high"></div>
-  <div><img src="img/s10.jpg" alt="프리멜헤어 C컬펌 사이드뱅"></div>
+  <div><video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="프리멜헤어 루즈컬펌 시술 후 영상"></video></div>
  </div>
  <div class="txt">
   <span class="ey">Prim:ell · 분당 미금역 미용실</span>
