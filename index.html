@@ -495,6 +495,33 @@ h2,.sec h2,.about h2{font-weight:300!important}
 .ec .tag{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.6)}
 @media(max-width:960px){.ec{padding-bottom:16px!important}.ec::before{margin-bottom:14px}.ec b,.ec .d{padding-inline:14px}.ec .go{margin-inline:14px}}
 .ec .go{margin-top:auto!important}.ec .d{margin-bottom:16px}
+/* COVER: style lookbook */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111;color:#fff}
+.cv-track{position:absolute;inset:0}
+.cv-row{display:flex;height:100%;width:max-content;animation:cvm 70s linear infinite}
+.cv-row img{height:100%;width:calc(100vw/4.6);object-fit:cover;object-position:50% 22%;display:block;flex:none;filter:saturate(.92)}
+@keyframes cvm{to{transform:translateX(-50%)}}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.cv-txt{position:absolute;left:0;right:0;bottom:clamp(48px,9vh,96px);z-index:2;text-align:center;padding:0 20px}
+.cv-ey{display:block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;opacity:.85;margin-bottom:18px}
+.cover h1{font-family:"Noto Sans KR",sans-serif!important;font-weight:200!important;letter-spacing:-.045em;font-size:clamp(34px,4.6vw,72px)!important;line-height:1.15;margin:0 0 30px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.cv-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cv-down{position:absolute;right:max(5vw,20px);bottom:28px;z-index:2;color:#fff;font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;writing-mode:vertical-rl;opacity:.7}
+.cover:hover .cv-row{animation-play-state:paused}
+@media(max-width:760px){.cv-row img{width:calc(100vw/2.15)}.cv-row{animation-duration:55s}.cv-down{display:none}.cover h1{font-size:34px!important;margin-bottom:24px}.cv-cta .btn{min-height:48px;padding:0 22px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cv-row{animation:none}}
+/* nav over cover */
+nav:not(.on){color:#fff!important}
+nav:not(.on) .btn{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+nav:not(.on) a,nav:not(.on) .logo{color:#fff!important}
+/* old hero becomes intro after cover */
+.hero{min-height:auto!important;padding-top:clamp(90px,10vw,140px)!important;padding-bottom:clamp(60px,7vw,100px)!important}
+.hero .hh{font-size:clamp(40px,3.8vw,58px);line-height:1.18;margin:0}
+/* promise band: wide salon photo */
+.stm .bgimg{background-image:url(img/hall-wide.jpg)!important;background-position:center 55%!important}
+@media(max-width:760px){.stm .bgimg{background-image:url(img/hall-m.jpg)!important}}
+.hero .hh .ln{display:block}
+@media(max-width:760px){.cover::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}.cv-ey{font-size:10px;letter-spacing:.22em}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -507,11 +534,20 @@ h2,.sec h2,.about h2{font-weight:300!important}
  <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056"><span>예약하기</span></a>
 </div></nav>
 
-<header class="hero" id="top">
+<section class="cover" id="top" aria-label="프리멜헤어 스타일">
+ <div class="cv-track"><div class="cv-row"><img src="img/n1.jpg" alt="프리멜헤어 미금역점 레이어드 S컬펌 스타일" width="900" height="1125"><img src="img/n10.jpg" alt="프리멜헤어 미금역점 시스루뱅 롱 레이어드컷 스타일" width="900" height="1125"><img src="img/n7.jpg" alt="프리멜헤어 미금역점 애쉬블론드 레이어드 슬릭 스타일" width="900" height="1125"><img src="img/n12.jpg" alt="프리멜헤어 미금역점 롱 S컬 레이어드펌 스타일" width="900" height="1125"><img src="img/n3.jpg" alt="프리멜헤어 미금역점 애쉬브라운 롱 하이레이어드 스타일" width="900" height="1125" loading="lazy"><img src="img/n9.jpg" alt="프리멜헤어 미금역점 미디엄 허쉬컷 스타일" width="900" height="1125" loading="lazy"><img src="img/n8.jpg" alt="프리멜헤어 미금역점 브라운 시스루뱅 레이어드 스타일" width="900" height="1125" loading="lazy"><img src="img/n1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n10.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n7.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n12.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n3.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n9.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/n8.jpg" alt="" aria-hidden="true" loading="lazy"></div></div>
+ <div class="cv-txt">
+  <span class="cv-ey">Prim:ell hair studio · 분당 미금역</span>
+  <h1>첫 번째 아름다움, 프리멜헤어</h1>
+  <div class="cv-cta"><a class="btn w" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a><a class="btn o" href="#styles">스타일 보기</a></div>
+ </div>
+ <a class="cv-down" href="#intro" aria-label="아래로">Scroll</a>
+</section>
+<header class="hero" id="intro">
  <div class="hero-word" aria-hidden="true">Prim:ell</div><div class="hero-side" aria-hidden="true">Hair studio — Migeum, Bundang</div>
  <div class="txt">
-  <span class="ey">The first beauty</span>
-  <h1><span class="ln"><span>첫 번째 아름다움,</span></span><span class="ln"><span>프리멜헤어</span></span></h1>
+  <span class="ey">Our hair</span>
+  <h2 class="hh"><span class="ln"><span>집에서도</span></span><span class="ln"><span>예쁜 머리</span></span></h2>
   <p>얼굴형과 모질을 먼저 진단하고, 집에서 말리기만 해도 모양이 사는 머리를 만듭니다. 분당 미금역, 커트부터 펌·염색·클리닉까지 1:1 예약제로 상담합니다.</p>
   <div class="cta">
    <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1687056">네이버로 예약하기 <span class="arw">→</span></a>
@@ -817,7 +853,7 @@ if(!rm){
 
 }
 </script>
-<script>{const f=document.querySelector('.float'),h=document.querySelector('.hero'),e=document.querySelectorAll('.fin,footer');let hv=true,ev=false;const u=()=>f.classList.toggle('off',hv||ev);
+<script>{const f=document.querySelector('.float'),h=document.querySelector('.cover'),e=document.querySelectorAll('.fin,footer');let hv=true,ev=false;const u=()=>f.classList.toggle('off',hv||ev);
 new IntersectionObserver(x=>{hv=x[0].isIntersecting;u()},{threshold:.35}).observe(h);
 const vis=new Set();
 const io=new IntersectionObserver(x=>{x.forEach(i=>i.isIntersecting?vis.add(i.target):vis.delete(i.target));ev=vis.size>0;u()});e.forEach(el=>io.observe(el));}</script>
