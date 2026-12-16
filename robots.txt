@@ -22,4 +22,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://xoornsel-jpg.github.io/primellhair/sitemap.xml
+Sitemap: https://primellhair.com/sitemap.xml
