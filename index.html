@@ -539,6 +539,15 @@ nav:not(.on) a,nav:not(.on) .logo{color:#fff!important}
 .cv-f figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5));color:#fff;font-size:14px;letter-spacing:-.02em;font-weight:400}
 .cv-f figcaption em{display:block;font-style:normal;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
 @media(max-width:760px){.cv-track{flex:0 0 auto;height:64svh}.cover{justify-content:space-between}.cv-txt{flex:1;display:flex;flex-direction:column;justify-content:center}.cv-f figcaption{font-size:12px;padding:30px 12px 10px}}
+/* dark sections: keep text light (override .sec p) */
+.stm .big{color:#fff!important}
+.stm p:not(.big){color:rgba(255,255,255,.9)!important}
+.stm .big{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.stm::after{background:linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.45) 60%,rgba(10,10,10,.25) 100%)!important}
+.rev p,.rev span,.rev li{color:rgba(255,255,255,.82)!important}
+footer p{color:rgba(255,255,255,.7)!important}
+.stars small{display:block;letter-spacing:0!important;word-spacing:normal;font-family:"Noto Sans KR",sans-serif!important;font-size:13px!important;line-height:1.6;color:rgba(255,255,255,.7)!important;margin-top:10px;font-weight:300}
+.lead-h{display:block;font-weight:500;color:#1c1c1d;margin-bottom:6px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -600,8 +609,8 @@ nav:not(.on) a,nav:not(.on) .logo{color:#fff!important}
 
 <section class="sec about" id="about"><div class="wrap">
  <div class="top">
-  <div class="rv"><span class="ey">About Prim:ell</span><h2>한 사람에게<br>오롯이 집중하는 살롱</h2></div>
-  <div class="rv"><p class="lead">미금역 4번 출구 앞 웰파크빌딩 2층, 창으로 빛이 드는 조용한 공간입니다. 프리멜헤어는 예약제로 운영해서 한 분 한 분 충분히 상담하고, 처음부터 끝까지 같은 디자이너가 책임집니다.</p></div>
+  <div class="rv"><span class="ey">About Prim:ell</span><h2>나의 예뻐짐이<br>추억으로 남겨지는 공간</h2></div>
+  <div class="rv"><p class="lead"><b class="lead-h">첫 번째 아름다움에 대한 나의 기억처럼.</b>프리멜헤어는 한 사람에게 오롯이 집중하는 살롱입니다. 미금역 4번 출구 앞 웰파크빌딩 2층, 창으로 빛이 드는 조용한 공간이고, 예약제로 운영해서 한 분 한 분 충분히 상담하고, 처음부터 끝까지 같은 디자이너가 책임집니다.</p></div>
  </div>
  <div class="pts rv">
   <div><b>1:1 맞춤 진단</b><span>얼굴형, 두상, 모질을 보고 어울리는 길이와 컬을 함께 정합니다.</span></div>
